@@ -28,7 +28,9 @@ const frontendUrl = process.env.FRONTEND_URL;
 // CORS & Middleware Setup
 // ============================
 const allowedOrigins = [
+  'http://localhost:3000',
   'http://localhost:5173',
+  'http://localhost:8080',
   'http://192.168.0.101:5173',
   'http://10.226.247.45:5173',
   frontendUrl,
@@ -94,6 +96,10 @@ app.use(stockRoutes(io));
 // Seed default shop/tables/plans if empty and migrate legacy BLOB images to disk on startup
 ensureDefaultData(db);
 migrateExistingBlobsToDisk(db);
+
+app.get('/health', (_req, res) => {
+  res.json({ status: 'ok' });
+});
 
 // ============================
 // Start Server
